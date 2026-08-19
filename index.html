@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gospel & Amor - Gerador IA</title>
+
+    <meta
+        name="description"
+        content="Gerador automático de mensagens Gospel e Amor com inteligência artificial."
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --fundo: #070b14;
+            --card: #101827;
+            --card2: #151f32;
+            --dourado: #f4c95d;
+            --verde: #35d07f;
+            --azul: #4d9cff;
+            --branco: #ffffff;
+            --texto: #dfe7f2;
+            --cinza: #9ba8bb;
+            --borda: rgba(255,255,255,.10);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: var(--branco);
+
+            background:
+                radial-gradient(
+                    circle at 10% 5%,
+                    rgba(70,140,255,.20),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(244,201,93,.15),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #050811,
+                    #0b1020,
+                    #070b14
+                );
+        }
+
+        .container {
+            width: min(1150px, 94%);
+            margin: auto;
+            padding: 30px 0 50px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 8px 15px;
+
+            border-radius: 50px;
+
+            border: 1px solid var(--borda);
+
+            background: rgba(255,255,255,.05);
+
+            color: var(--dourado);
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin-top: 15px;
+
+            font-size: clamp(34px, 7vw, 60px);
+        }
+
+        .subtitle {
+            max-width: 700px;
+
+            margin: 10px auto;
+
+            color: var(--cinza);
+
+            line-height: 1.6;
+        }
+
+        .layout {
+            display: grid;
+
+            grid-template-columns: 380px 1fr;
+
+            gap: 22px;
+        }
+
+        .card {
+            padding: 24px;
+
+            border-radius: 24px;
+
+            border: 1px solid var(--borda);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(16,24,39,.95),
+                    rgba(7,12,23,.92)
+                );
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.40);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .card h2 {
+            margin-bottom: 7px;
+        }
+
+        .descricao {
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+            margin: 15px 0 7px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 13px;
+
+            border: 1px solid var(--borda);
+
+            background: #0b1220;
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--azul);
+        }
+
+        .botoes {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        button {
+            border: none;
+
+            border-radius: 13px;
+
+            padding: 14px;
+
+            min-height: 48px;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        button:disabled {
+            opacity: .5;
+
+            cursor: wait;
+
+            transform: none;
+        }
+
+        .btn-gerar {
+            background:
+                linear-gradient(
+                    135deg,
+                    #35d07f,
+                    #1ea95f
+                );
+
+            color: #03140a;
+        }
+
+        .btn-baixar {
+            background:
+                linear-gradient(
+                    135deg,
+                    #58a8ff,
+                    #3278d0
+                );
+
+            color: white;
+        }
+
+        .btn-compartilhar {
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7d76c,
+                    #d7a733
+                );
+
+            color: #201600;
+        }
+
+        .btn-normal {
+            background: #131d30;
+
+            color: white;
+
+            border: 1px solid var(--borda);
+        }
+
+        .status {
+            margin-top: 15px;
+
+            min-height: 20px;
+
+            color: var(--cinza);
+
+            font-size: 13px;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+
+            min-height: 90px;
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--borda);
+
+            background: rgba(255,255,255,.04);
+
+            color: var(--texto);
+
+            line-height: 1.6;
+        }
+
+        .preview {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        .arte-container {
+            width: min(100%, 560px);
+        }
+
+        #canvasArte {
+            width: 100%;
+
+            height: auto;
+
+            display: block;
+
+            border-radius: 22px;
+
+            background: #101827;
+
+            box-shadow:
+                0 30px 70px rgba(0,0,0,.5);
+        }
+
+        .pix {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid var(--borda);
+
+            text-align: center;
+        }
+
+        .pix p {
+            margin: 10px 0;
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+        .chave-pix {
+            padding: 11px;
+
+            border-radius: 10px;
+
+            border: 1px dashed rgba(53,208,127,.6);
+
+            color: #67e79b;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            word-break: break-all;
+        }
+
+        footer {
+            margin-top: 30px;
+
+            text-align: center;
+
+            color: #738096;
+
+            font-size: 12px;
+        }
+
+        @media(max-width:850px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:480px) {
+
+            .botoes {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <span class="badge">
+            ✦ GERADOR AUTOMÁTICO COM IA
+        </span>
+
+        <h1>
+            Gospel & Amor
+        </h1>
+
+        <p class="subtitle">
+            Escolha um tema e deixe a inteligência artificial
+            criar uma mensagem inédita e uma arte pronta
+            para compartilhar.
+        </p>
+
+    </header>
+
+
+    <main class="layout">
+
+
+        <!-- PAINEL -->
+
+        <section class="card">
+
+            <h2>
+                ✨ Criar mensagem
+            </h2>
+
+            <p class="descricao">
+                A IA cria uma nova mensagem automaticamente.
+            </p>
+
+
+            <label for="categoria">
+                Categoria
+            </label>
+
+            <select id="categoria">
+
+                <option>
+                    Fé e Encorajamento
+                </option>
+
+                <option>
+                    Relacionamento Cristão
+                </option>
+
+                <option>
+                    Rimas Motivacionais
+                </option>
+
+                <option>
+                    Gratidão
+                </option>
+
+                <option>
+                    Bom Dia com Deus
+                </option>
+
+                <option>
+                    Boa Noite com Deus
+                </option>
+
+                <option>
+                    Superação
+                </option>
+
+                <option>
+                    Esperança
+                </option>
+
+            </select>
+
+
+            <label for="nome">
+                Nome na imagem
+            </label>
+
+            <input
+                id="nome"
+                maxlength="35"
+                placeholder="Ex.: Para você ❤️"
+            >
+
+
+            <div class="botoes">
+
+                <button
+                    id="btnGerar"
+                    class="btn-gerar"
+                >
+                    ✨ GERAR AGORA
+                </button>
+
+
+                <button
+                    id="btnBaixar"
+                    class="btn-baixar"
+                    disabled
+                >
+                    ⬇️ BAIXAR
+                </button>
+
+            </div>
+
+
+            <div class="botoes">
+
+                <button
+                    id="btnCompartilhar"
+                    class="btn-compartilhar"
+                    disabled
+                >
+                    📲 COMPARTILHAR
+                </button>
+
+
+                <button
+                    id="btnCopiar"
+                    class="btn-normal"
+                    disabled
+                >
+                    📋 COPIAR
+                </button>
+
+            </div>
+
+
+            <div
+                id="status"
+                class="status"
+            >
+                Pronto para gerar.
+            </div>
+
+
+            <div
+                id="mensagem"
+                class="mensagem"
+            >
+                Sua mensagem aparecerá aqui.
+            </div>
+
+
+            <!-- PIX -->
+
+            <div class="pix">
+
+                <h2>
+                    🙏 Apoie o projeto
+                </h2>
+
+                <p>
+                    Se este projeto te abençoou,
+                    você pode contribuir via Pix.
+                </p>
+
+
+                <div
+                    class="chave-pix"
+                    id="chavePix"
+                >
+                    ronaldtavares697@gmail.com
+                </div>
+
+
+                <div class="botoes">
+
+                    <button
+                        class="btn-normal"
+                        id="btnPix"
+                    >
+                        COPIAR PIX
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ARTE -->
+
+        <section class="card preview">
+
+            <div class="arte-container">
+
+                <canvas
+                    id="canvasArte"
+                    width="1024"
+                    height="1536"
+                ></canvas>
+
+                <p
+                    style="
+                    text-align:center;
+                    color:#9ba8bb;
+                    font-size:12px;
+                    margin-top:10px;
+                    "
+                >
+                    Arte em alta resolução.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        Gospel & Amor • Gerador automático de mensagens.
+
+    </footer>
+
+</div>
+
+
+<script>
+
+const canvas =
+    document.getElementById("canvasArte");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+let mensagemAtual = "";
+
+
+/*
+=========================================
+DESENHAR ARTE
+=========================================
+*/
+
+function desenharArte(
+    mensagem,
+    nome
+){
+
+    const largura =
+        canvas.width;
+
+    const altura =
+        canvas.height;
+
+
+    const gradiente =
+        ctx.createLinearGradient(
+            0,
+            0,
+            largura,
+            altura
+        );
+
+
+    gradiente.addColorStop(
+        0,
+        "#081426"
+    );
+
+
+    gradiente.addColorStop(
+        0.5,
+        "#15253e"
+    );
+
+
+    gradiente.addColorStop(
+        1,
+        "#050810"
+    );
+
+
+    ctx.fillStyle =
+        gradiente;
+
+    ctx.fillRect(
+        0,
+        0,
+        largura,
+        altura
+    );
+
+
+    /*
+    Brilho
+    */
+
+    const brilho =
+        ctx.createRadialGradient(
+            180,
+            150,
+            10,
+            180,
+            150,
+            500
+        );
+
+
+    brilho.addColorStop(
+        0,
+        "rgba(244,201,93,.35)"
+    );
+
+
+    brilho.addColorStop(
+        1,
+        "rgba(244,201,93,0)"
+    );
+
+
+    ctx.fillStyle =
+        brilho;
+
+    ctx.fillRect(
+        0,
+        0,
+        largura,
+        altura
+    );
+
+
+    /*
+    Título
+    */
+
+    ctx.textAlign =
+        "center";
+
+
+    ctx.fillStyle =
+        "#f4c95d";
+
+
+    ctx.font =
+        "900 40px Arial";
+
+
+    ctx.fillText(
+        "✦ GOSPEL & AMOR ✦",
+        largura / 2,
+        115
+    );
+
+
+    /*
+    Mensagem
+    */
+
+    ctx.fillStyle =
+        "#ffffff";
+
+
+    ctx.font =
+        "900 62px Arial";
+
+
+    const linhas =
+        quebrarTexto(
+            mensagem,
+            largura - 170
+        );
+
+
+    const alturaLinha =
+        86;
+
+
+    let y =
+        altura / 2 -
+        (linhas.length * alturaLinha) / 2;
+
+
+    linhas.forEach(
+        linha => {
+
+            ctx.fillText(
+                "“" + linha + "”",
+                largura / 2,
+                y
+            );
+
+            y += alturaLinha;
+
+        }
+    );
+
+
+    /*
+    Nome
+    */
+
+    ctx.fillStyle =
+        "#d7dfeb";
+
+
+    ctx.font =
+        "500 30px Arial";
+
+
+    ctx.fillText(
+        nome ||
+        "Uma mensagem para fortalecer seu coração",
+        largura / 2,
+        altura - 145
+    );
+
+
+    /*
+    Rodapé
+    */
+
+    ctx.fillStyle =
+        "#35d07f";
+
+
+    ctx.font =
+        "900 28px Arial";
+
+
+    ctx.fillText(
+        "DEUS ABENÇOE VOCÊ 🙏",
+        largura / 2,
+        altura - 70
+    );
+
+}
+
+
+/*
+=========================================
+QUEBRAR TEXTO
+=========================================
+*/
+
+function quebrarTexto(
+    texto,
+    larguraMaxima
+){
+
+    ctx.font =
+        "900 62px Arial";
+
+
+    const palavras =
+        texto.split(" ");
+
+
+    const linhas = [];
+
+    let linha = "";
+
+
+    palavras.forEach(
+        palavra => {
+
+            const teste =
+                linha
+                ? linha + " " + palavra
+                : palavra;
+
+
+            if(
+                ctx.measureText(teste).width
+                > larguraMaxima
+            ){
+
+                linhas.push(
+                    linha
+                );
+
+                linha =
+                    palavra;
+
+            }else{
+
+                linha =
+                    teste;
+
+            }
+
+        }
+    );
+
+
+    if(linha){
+
+        linhas.push(
+            linha
+        );
+
+    }
+
+
+    return linhas;
+
+}
+
+
+/*
+=========================================
+GERAR
+=========================================
+*/
+
+async function gerar(){
+
+    const botao =
+        document.getElementById(
+            "btnGerar"
+        );
+
+
+    const categoria =
+        document.getElementById(
+            "categoria"
+        ).value;
+
+
+    const nome =
+        document.getElementById(
+            "nome"
+        ).value.trim();
+
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+
+    botao.disabled =
+        true;
+
+
+    status.textContent =
+        "⏳ A IA está criando sua mensagem...";
+
+
+    document.getElementById(
+        "btnBaixar"
+    ).disabled = true;
+
+
+    document.getElementById(
+        "btnCompartilhar"
+    ).disabled = true;
+
+
+    document.getElementById(
+        "btnCopiar"
+    ).disabled = true;
+
+
+    try{
+
+        const resposta =
+            await fetch(
+                "/.netlify/functions/generate",
+                {
+
+                    method:
+                        "POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            category:
+                                categoria,
+
+                            name:
+                                nome
+
+                        })
+
+                }
+            );
+
+
+        const dados =
+            await resposta.json();
+
+
+        if(
+            !resposta.ok
+        ){
+
+            throw new Error(
+                dados.error ||
+                "Erro ao gerar."
+            );
+
+        }
+
+
+        mensagemAtual =
+            dados.message;
+
+
+        document.getElementById(
+            "mensagem"
+        ).textContent =
+            mensagemAtual;
+
+
+        desenharArte(
+            mensagemAtual,
+            nome
+        );
+
+
+        status.textContent =
+            "✅ Mensagem criada com sucesso!";
+
+
+        document.getElementById(
+            "btnBaixar"
+        ).disabled = false;
+
+
+        document.getElementById(
+            "btnCompartilhar"
+        ).disabled = false;
+
+
+        document.getElementById(
+            "btnCopiar"
+        ).disabled = false;
+
+
+    }catch(erro){
+
+        status.textContent =
+            "❌ " + erro.message;
+
+    }
+
+
+    botao.disabled =
+        false;
+
+}
+
+
+/*
+=========================================
+BAIXAR
+=========================================
+*/
+
+function baixar(){
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.download =
+        "gospel-amor-" +
+        Date.now() +
+        ".png";
+
+
+    link.href =
+        canvas.toDataURL(
+            "image/png"
+        );
+
+
+    link.click();
+
+}
+
+
+/*
+=========================================
+COPIAR MENSAGEM
+=========================================
+*/
+
+document
+    .getElementById("btnCopiar")
+    .onclick = async function(){
+
+        await navigator
+            .clipboard
+            .writeText(
+                mensagemAtual
+            );
+
+
+        document.getElementById(
+            "status"
+        ).textContent =
+            "✅ Mensagem copiada!";
+
+    };
+
+
+/*
+=========================================
+COPIAR PIX
+=========================================
+*/
+
+document
+    .getElementById("btnPix")
+    .onclick = async function(){
+
+        await navigator
+            .clipboard
+            .writeText(
+                document
+                .getElementById(
+                    "chavePix"
+                )
+                .textContent
+                .trim()
+            );
+
+
+        document.getElementById(
+            "status"
+        ).textContent =
+            "✅ Chave Pix copiada!";
+
+    };
+
+
+/*
+=========================================
+COMPARTILHAR
+=========================================
+*/
+
+document
+    .getElementById(
+        "btnCompartilhar"
+    )
+    .onclick = function(){
+
+        canvas.toBlob(
+            async function(blob){
+
+                const arquivo =
+                    new File(
+                        [
+                            blob
+                        ],
+                        "gospel-amor.png",
+                        {
+                            type:
+                                "image/png"
+                        }
+                    );
+
+
+                if(
+                    navigator.share &&
+                    navigator.canShare &&
+                    navigator.canShare({
+                        files:
+                            [arquivo]
+                    })
+                ){
+
+                    await navigator.share({
+
+                        title:
+                            "Gospel & Amor",
+
+                        text:
+                            mensagemAtual,
+
+                        files:
+                            [arquivo]
+
+                    });
+
+                }else{
+
+                    baixar();
+
+                    alert(
+                        "Seu navegador não suporta compartilhamento direto. A imagem foi baixada."
+                    );
+
+                }
+
+            },
+            "image/png"
+        );
+
+    };
+
+
+/*
+=========================================
+EVENTO GERAR
+=========================================
+*/
+
+document
+    .getElementById(
+        "btnGerar"
+    )
+    .onclick =
+        gerar;
+
+
+/*
+=========================================
+ARTE INICIAL
+=========================================
+*/
+
+desenharArte(
+    "Clique em GERAR AGORA para criar uma mensagem inédita.",
+    ""
+);
+
+</script>
+
+</body>
+</html>
